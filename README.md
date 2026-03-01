@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Production-Quality Scroll Animation
 
-## Getting Started
+A premium, modern scroll-based hero animation built with Next.js, Tailwind CSS, and GSAP. 
 
-First, run the development server:
+## Features
+- **Cinematic Hero Animation**: Staggered letter reveal and sequential statistics load using GSAP Timeline.
+- **Scroll-Linked Animation**: Smooth `scrub` animation using `ScrollTrigger` for high performance scrolling without layout reflows.
+- **Optimized Performance**: Hardware accelerated `will-change` properties and rigorous GSAP context cleanup on unmount.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Local Setup
+
+1. **Install Dependencies**
+   ```bash
+   npm install
+   ```
+
+2. **Run Development Server**
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000)
+
+## Deployment to GitHub Pages
+
+### 1. Build Settings
+For GitHub Pages, Next.js requires a static export. 
+Update your `next.config.ts` (or create one):
+```typescript
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  output: "export", // Enables static HTML export
+  basePath: "/your-repo-name", // IMPORTANT: Set this to your GitHub Repository name
+  images: {
+    unoptimized: true, // Required for next/image on static export
+  },
+};
+
+export default nextConfig;
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Step-by-step GitHub Setup
+1. Initialize a Git repository if you haven't yet:
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit: Production scroll animation"
+   ```
+2. Create a new repository on GitHub.
+3. Link your local repository to GitHub:
+   ```bash
+   git remote add origin https://github.com/yourusername/your-repo-name.git
+   git branch -M main
+   git push -u origin main
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Deploy via GitHub Actions
+Create a file at `.github/workflows/deploy.yml` in your project with the standard Next.js deployment workflow provided by GitHub, or simply:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Go to your repository **Settings** > **Pages**.
+2. Under **Build and deployment**, select **GitHub Actions** as the source.
+3. Click configure on the suggested **Next.js** template.
+4. Commit the workflow file to deploy automatically!
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+*Ensure you have configured `basePath` correctly before pushing.*
